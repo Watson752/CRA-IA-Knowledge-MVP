@@ -124,6 +124,21 @@ Override the chat model with `--chat-model` or `OPENAI_CHAT_MODEL` (default `gpt
 Answers follow vault governance in `15-Governance/` (inquiry not findings; historical ≠ current;
 citations required). `search` remains retrieval-only.
 
+## Research context (RAG architectures)
+
+Repo documentation only — **not** part of the Obsidian vault corpus and **not** CRA evidence.
+
+| Paper | Local PDF | Link |
+|---|---|---|
+| Lewis et al. (2020), *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* | [`docs/research/lewis-2020-rag.pdf`](docs/research/lewis-2020-rag.pdf) | https://arxiv.org/abs/2005.11401 |
+| Chen et al. (2026), *Is GraphRAG Needed?* | [`docs/research/chen-2026-is-graphrag-needed.pdf`](docs/research/chen-2026-is-graphrag-needed.pdf) | https://arxiv.org/abs/2606.25656 |
+
+How those paradigms map to this codebase (basic RAG vs hybrid vs GraphRAG vs agentic):
+[`docs/research/rag-architectures.md`](docs/research/rag-architectures.md).
+
+**This MVP:** hybrid dense (Qwen3) + BM25 + light wikilink-graph expansion, then single-shot
+grounded generation. That is **not** full Microsoft-style GraphRAG or agentic multi-tool RAG.
+
 ## Validation and maintenance
 
 Run the local, network-free validator from the repository root:
